@@ -313,6 +313,16 @@ export default function App() {
           0%, 100% { opacity: 0.1; transform: scale(0.6); }
           50% { opacity: 1; transform: scale(1.4); box-shadow: 0 0 6px 1px rgba(255, 255, 255, 0.9); }
         }
+        @keyframes jitter {
+          0% { transform: translate(0, 0); }
+          25% { transform: translate(-2px, 2px); }
+          50% { transform: translate(2px, -2px); }
+          75% { transform: translate(-2px, -2px); }
+          100% { transform: translate(0, 0); }
+        }
+        .hover-jitter:hover {
+          animation: jitter 0.5s linear infinite;
+        }
       `}</style>
       
       <div 
@@ -407,11 +417,14 @@ export default function App() {
               <div className="relative z-20 flex flex-col items-center justify-center w-full h-full px-12 gap-6">
 
                 <div className="text-center relative transform hover:scale-105 transition-transform duration-500">
-                    <h1 className="text-6xl font-black text-white mb-2 drop-shadow-[0_4px_0_rgba(133,121,236,1)] tracking-tight">
+                    <h1 className="text-6xl font-black text-white mb-2 drop-shadow-[0_4px_0_rgba(133,121,236,1)] tracking-tight hover-jitter hover:drop-shadow-[0_0_15px_#ACEADE] cursor-default transition-all">
                     此地此声
                     </h1>
                     {/* Subtitle with custom color and margin-top */}
-                    <div className="flex items-center justify-center gap-3 font-bold tracking-[0.3em] text-lg uppercase mt-8" style={{ color: COLORS.startText }}>
+                    <div 
+                        className="flex items-center justify-center gap-3 font-bold tracking-[0.3em] text-lg uppercase mt-8 hover-jitter hover:drop-shadow-[0_0_8px_#ACEADE] cursor-default transition-all" 
+                        style={{ color: COLORS.startText }}
+                    >
                         <span className="w-8 h-[2px]" style={{ backgroundColor: COLORS.startText }}></span>
                         听细岗的声音
                         <span className="w-8 h-[2px]" style={{ backgroundColor: COLORS.startText }}></span>
@@ -425,7 +438,10 @@ export default function App() {
                         {['treble', 'eighth', 'beamed8', 'beamed16', 'bass'].map((key) => {
                             const path = NOTE_PATHS[key as keyof typeof NOTE_PATHS];
                             return (
-                                <div key={key} className="w-10 h-10 flex items-center justify-center bg-white/10 rounded-full border border-white/10 shadow-sm">
+                                <div 
+                                    key={key} 
+                                    className="w-10 h-10 flex items-center justify-center bg-white/10 rounded-full border border-white/10 shadow-sm hover-jitter hover:drop-shadow-[0_0_8px_#ACEADE] hover:scale-110 transition-all cursor-pointer"
+                                >
                                     <svg width="24" height="24" viewBox="0 0 60 60" overflow="visible">
                                         <g transform="scale(0.8) translate(5,5)">
                                         {path}
@@ -439,14 +455,14 @@ export default function App() {
 
                 {/* Control Hints */}
                 <div className="flex gap-8 text-white/90 text-sm font-bold">
-                    <div className="flex flex-col items-center gap-1">
+                    <div className="flex flex-col items-center gap-1 hover-jitter hover:drop-shadow-[0_0_8px_#ACEADE] transition-all cursor-default">
                         <div className="flex gap-2">
                             <div className="w-10 h-10 rounded-lg bg-white/10 border border-white/30 flex items-center justify-center shadow-sm">←</div>
                             <div className="w-10 h-10 rounded-lg bg-white/10 border border-white/30 flex items-center justify-center shadow-sm">→</div>
                         </div>
                         <span className="opacity-70 text-[10px] uppercase">Move</span>
                     </div>
-                    <div className="flex flex-col items-center gap-1">
+                    <div className="flex flex-col items-center gap-1 hover-jitter hover:drop-shadow-[0_0_8px_#ACEADE] transition-all cursor-default">
                         <div className="h-10 px-6 rounded-lg bg-white/10 border border-white/30 flex items-center justify-center shadow-sm min-w-[80px]">SPACE</div>
                         <span className="opacity-70 text-[10px] uppercase">Jump</span>
                     </div>
@@ -454,7 +470,7 @@ export default function App() {
 
                 <button 
                     onClick={() => resetGame(true)}
-                    className="group relative px-10 py-3 bg-[#FFEC8F] text-[#8579ec] font-black text-xl rounded-full shadow-[0_4px_0_#d8c66a] hover:shadow-[0_2px_0_#d8c66a] hover:translate-y-[2px] active:shadow-none active:translate-y-[4px] transition-all flex items-center gap-2 overflow-hidden mt-2"
+                    className="group relative px-10 py-3 bg-[#FFEC8F] text-[#8579ec] font-black text-xl rounded-full shadow-[0_4px_0_#d8c66a] hover:shadow-[0_0_20px_rgba(255,236,143,0.8)] hover:translate-y-[2px] active:shadow-none active:translate-y-[4px] transition-all flex items-center gap-2 overflow-hidden mt-2 hover-jitter"
                 >
                     <Play className="fill-current group-hover:scale-110 transition-transform" size={24} />
                     <span>开始游戏</span>

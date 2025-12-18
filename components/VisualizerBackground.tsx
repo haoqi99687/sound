@@ -45,7 +45,7 @@ export const VisualizerBackground = () => {
                 </linearGradient>
             </defs>
             
-            {/* Flowing Staves in Background */}
+            {/* Flowing Staves in Background - Now 5 lines for a full staff */}
             <path 
                 d="M-100,200 Q300,400 600,300 T1300,400"
                 fill="none" 
@@ -60,6 +60,18 @@ export const VisualizerBackground = () => {
             />
             <path 
                 d="M-100,240 Q300,440 600,340 T1300,440"
+                fill="none" 
+                stroke="url(#stave-grad)" 
+                strokeWidth="2"
+            />
+            <path 
+                d="M-100,260 Q300,460 600,360 T1300,460"
+                fill="none" 
+                stroke="url(#stave-grad)" 
+                strokeWidth="2"
+            />
+            <path 
+                d="M-100,280 Q300,480 600,380 T1300,480"
                 fill="none" 
                 stroke="url(#stave-grad)" 
                 strokeWidth="2"
